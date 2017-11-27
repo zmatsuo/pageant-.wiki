@@ -31,13 +31,17 @@ pageant+にsocatでつなぐ口を作れるようにしようと思います。
 
 ### WSL側
 
-> socat UNIX-LISTEN:$SSH_AUTH_SOCK,fork TCP:127.0.0.1:8080 &`
+```
+socat UNIX-LISTEN:$SSH_AUTH_SOCK,fork TCP:127.0.0.1:8080 &
+```
 
 予めsocatをインストールしておいてください。
 
 ### Cygwin側
 
-> socat tcp4-listen:8080,range=127.0.0.1/32,fork UNIX-CONNECT:`cygpath $SSH_AUTH_SOCK`
+```
+socat tcp4-listen:8080,range=127.0.0.1/32,fork UNIX-CONNECT:`cygpath $SSH_AUTH_SOCK`
+```
 
 予めsocatをインストールしておいてください。
 
