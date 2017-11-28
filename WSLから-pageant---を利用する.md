@@ -4,7 +4,23 @@
 WSL([Windows Subsystem for Linux](https://ja.wikipedia.org/wiki/Windows_Subsystem_for_Linux))から
 windowsのpageant+を利用する方法。
 
-基本的なコンセプト
+pageant+がlocalhost:portで待ち受けることができるようになりました。
+```
+ssh on WSL
+↑
+↓
+[WSL]$SSH_AUTH_SOCK
+↑
+(socat on WSL)
+↓
+[Windows]localhost:8080
+pageant+
+```
+
+# 基本的なコンセプト
+
+WSLのUnix Domain Socketを localhost:port を経由して Windowsで受ける
+
 ```
 ssh on WSL
 ↑
@@ -20,12 +36,8 @@ ssh on WSL
 [Windows]$SSH_AUTH_SOCK
 ↑
 ↓
-pageant+
+cygwinのUnix Domain Socketを受けるpageantなど
 ```
-pageant(windows) + ssh-pageant(cygwin) の場合も同様に使えると思います。
-
-WSLからsocatで中継すれば良いことがわかったので、
-pageant+にsocatでつなぐ口を作れるようにしようと思います。
 
 ## 実際のコマンド
 
@@ -46,13 +58,6 @@ socat tcp4-listen:8080,range=127.0.0.1/32,fork UNIX-CONNECT:`cygpath $SSH_AUTH_S
 予めsocatをインストールしておいてください。
 
 ## もっと便利な方法
-
-### cygwin側
-
-- Windowsのショートカットを作って
-- ショートカットのリンク先を次のようにする(パスなど調整してください)
-- `C:\cygwin64\bin\run.exe /bin/nohup /bin/socat tcp4-listen:8080,range=127.0.0.1/32,fork UNIX-CONNECT:/your/sock/path/.ssh-pageant`
-- スタートアップにいれて、自動的に起動するようにする
 
 ### .bashrc
 
@@ -102,4 +107,9 @@ fi
   ローカル(手元)のssh-agentが利用できます。
   なしの場合は起動したssh-agentを利用します。
 
+### cygwin側(pageant+を使わない場合)
 
+- Windowsのショートカットを作って
+- ショートカットのリンク先を次のようにする(パスなど調整してください)
+- `C:\cygwin64\bin\run.exe /bin/nohup /bin/socat tcp4-listen:8080,range=127.0.0.1/32,fork UNIX-CONNECT:/your/sock/path/.ssh-pageant`
+- スタートアップにいれて、自動的に起動するようにする
