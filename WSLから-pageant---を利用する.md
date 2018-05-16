@@ -1,3 +1,8 @@
+# Native unix domain socket
+
+Native unix domain socket
+(Windows 10 version 1803(Redstone 4)~)
+を利用することでWSL側から直接pageant+へアクセスできるようになっています。
 
 # WSLから pageant+ を利用する
 
